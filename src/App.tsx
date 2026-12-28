@@ -47,6 +47,8 @@ interface Evt {
   tag?: string
   ticketUrl?: string
   venueUrl?: string
+  /** Date de saison sans affiche : regroupée dans la vue Grille, sans artiste ni billetterie */
+  aAnnoncer?: boolean
   description: string
 }
 
@@ -335,6 +337,7 @@ const EVENTS: Evt[] = [
     description: "Ramon Vieira, figure emblématique du forró, réunit Gabriel Walsh et Mytho Roots pour une soirée exceptionnelle. Initiation à la danse à 21h avec Marion Lima. PDS até 2h !",
   },
   // Forrobodó saison 2026-27 (sous réserve de changement)
+  // Règle : pas d'affiche, pas d'annonce. L'artiste, la billetterie et la vignette n'apparaissent que si `img` est renseigné.
   ...[
     { id: 302, date: 'Vendredi 23 octobre 2026',   dateSort: '2026-10-23', ticketUrl: 'https://www.helloasso.com/associations/le-p-tit-bal-perdu/evenements/forrobodo-passeurs-de-sons-avec-dj-xelelu-dj-nelsim', img: forrobodo23OctImg, sub: 'DJ Xeleleu & DJ Nelsim' },
     { id: 303, date: 'Vendredi 27 novembre 2026',  dateSort: '2026-11-27', ticketUrl: 'https://www.helloasso.com/associations/le-p-tit-bal-perdu/evenements/forrobodo-ao-vivo-tati-veras', img: forrobodoTatiVeras2026Img, sub: 'Tati à Veras en trio avec Gabriel Serrano & Sabatuk' },
@@ -354,7 +357,8 @@ const EVENTS: Evt[] = [
   ].map(({ id, date, dateSort, ticketUrl, img, sub }: { id: number; date: string; dateSort: string; ticketUrl?: string; img?: string; sub?: string }) => ({
     id,
     title: 'Forrobodó',
-    subtitle: sub ?? 'Concert & DJ · Initiation danse',
+    subtitle: (img && sub) || 'Concert & DJ · Initiation danse',
+    aAnnoncer: !img,
     date,
     dateSort,
     time: '21h – 2h',
@@ -362,7 +366,7 @@ const EVENTS: Evt[] = [
     category: 'Bals' as const,
     image: img ?? forrobodoSaisonImg,
     tag: 'Saison 2026-27',
-    ticketUrl,
+    ticketUrl: img ? ticketUrl : undefined,
     description: "Le cœur de l'association : deux vendredis par mois, le bal réunit danseurs et curieux autour d'un concert live et d'un DJ. Initiation à 21h — aucune expérience requise.",
   })),
   {
@@ -667,7 +671,7 @@ function StatsSection() {
 function EventCardGrid({ evt }: { evt: Evt }) {
   const [hov, setHov] = useState(false)
   const color = CAT_COLOR[evt.category] || 'var(--primary)'
-  const isSaison = evt.id >= 306 && evt.id <= 316
+  const isSaison = evt.aAnnoncer
 
   return (
     <article
@@ -848,7 +852,7 @@ function CoursesSection() {
                 Chanter en portugais les classiques du Nordeste brésilien — forró, baião, xaxado. Aucune expérience requise. La chorale répète chaque lundi et se produit au Forrobodó. Une façon de rentrer dans la musique par la voix.
               </p>
             </div>
-            <a href="https://www.helloasso.com/associations/le-p-tit-bal-perdu/evenements/la-chorale-du-p-tit-bal-2024-25"
+            <a href="https://www.helloasso.com/associations/le-p-tit-bal-perdu/evenements/la-chorale-du-p-tit-bal-2026-27"
               target="_blank" rel="noopener noreferrer"
               style={{ display: 'inline-flex', alignItems: 'center', gap: 7, border: '1.5px solid var(--accent)', color: 'var(--accent)', padding: '10px 18px', borderRadius: 4, fontFamily: "'DM Mono', monospace", fontSize: 11, fontWeight: 700, letterSpacing: '0.07em', textDecoration: 'none', transition: 'background 0.2s, color 0.2s', alignSelf: 'flex-start' }}
               onMouseEnter={e => { const el = e.currentTarget as HTMLElement; el.style.background='var(--accent)'; el.style.color='#fff' }}
@@ -887,14 +891,14 @@ function EventsSection() {
   const seenForrobodo = { seen: false }
   const gridUpcoming = view === 'grille'
     ? upcoming.filter(e => {
-        if (e.title === 'Forrobodó' && e.id >= 306) {
+        if (e.aAnnoncer) {
           if (seenForrobodo.seen) return false
           seenForrobodo.seen = true
         }
         return true
       })
     : upcoming
-  const extraForrobodo = upcoming.filter(e => e.title === 'Forrobodó' && e.id >= 306).slice(1)
+  const extraForrobodo = upcoming.filter(e => e.aAnnoncer).slice(1)
 
   function downloadICS() {
     const fbEvents = upcoming.filter(e => e.title === 'Forrobodó' || e.title === 'Forrobodó Spécial 20 ans')
@@ -929,7 +933,7 @@ function EventsSection() {
 
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 20, marginBottom: 36 }}>
           <div>
-            <p style={{ fontFamily: "'DM Mono', monospace", fontSize: 10, letterSpacing: '0.18em', color: 'var(--secondary)', textTransform: 'uppercase', marginBottom: 12 }}>Agenda 2026</p>
+            <p style={{ fontFamily: "'DM Mono', monospace", fontSize: 10, letterSpacing: '0.18em', color: 'var(--secondary)', textTransform: 'uppercase', marginBottom: 12 }}>Agenda 2026-27</p>
             <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: 'clamp(32px,6vw,60px)', color: 'var(--surface-foreground)', lineHeight: 0.95, letterSpacing: '-0.02em' }}>
               Prochains<br /><em style={{ color: 'var(--primary)' }}>événements</em>
             </h2>
@@ -1450,8 +1454,8 @@ function AnnouncementBanner() {
     }}>
       <span style={{ fontSize: 16 }}>🎉</span>
       <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, fontWeight: 500, margin: 0, textAlign: 'center', lineHeight: 1.4 }}>
-        <strong style={{ fontFamily: "'DM Serif Display', serif", fontSize: 15 }}>Le P'tit Bal Perdu fête ses 20 ans !</strong>
-        <span style={{ opacity: 0.88, marginLeft: 8 }}>Forrobodó, marathon, rentrée… tout septembre est une fête.</span>
+        <strong style={{ fontFamily: "'DM Serif Display', serif", fontSize: 15 }}>20 ans de P'tit Bal Perdu…</strong>
+        <span style={{ opacity: 0.88, marginLeft: 8 }}>et on continue de danser !</span>
       </p>
       <a href="#agenda" style={{ fontFamily: "'DM Mono', monospace", fontSize: 10, fontWeight: 700, letterSpacing: '0.1em', color: '#fff', border: '1px solid rgba(255,255,255,0.5)', borderRadius: 20, padding: '4px 12px', textDecoration: 'none', whiteSpace: 'nowrap', transition: 'background 0.2s' }}
         onMouseEnter={e => (e.currentTarget.style.background = 'rgba(255,255,255,0.15)')}

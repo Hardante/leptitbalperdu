@@ -27,6 +27,7 @@ import esquentaNaoParaImg from '@/imports/esquenta-nao-para.jpg'
 import naoPara2026Img from '@/imports/nao-para-2026.jpg'
 import forrobodoTatiVeras2026Img from '@/imports/forrobodo-tati-veras-2026.png'
 import forrobodoDesabafo2026Img from '@/imports/forrobodo-desabafo-no-pe-2026.png'
+import forrobodo20270108Img from '@/imports/forrobodo-2027-01-08.jpg'
 
 // ─── types & data ──────────────────────────────────────────────────────────────
 
@@ -338,7 +339,7 @@ const EVENTS: Evt[] = [
     { id: 302, date: 'Vendredi 23 octobre 2026',   dateSort: '2026-10-23', ticketUrl: 'https://www.helloasso.com/associations/le-p-tit-bal-perdu/evenements/forrobodo-passeurs-de-sons-avec-dj-xelelu-dj-nelsim', img: forrobodo23OctImg, sub: 'DJ Xeleleu & DJ Nelsim' },
     { id: 303, date: 'Vendredi 27 novembre 2026',  dateSort: '2026-11-27', ticketUrl: 'https://www.helloasso.com/associations/le-p-tit-bal-perdu/evenements/forrobodo-ao-vivo-tati-veras', img: forrobodoTatiVeras2026Img, sub: 'Tati à Veras en trio avec Gabriel Serrano & Sabatuk' },
     { id: 304, date: 'Vendredi 11 décembre 2026',  dateSort: '2026-12-11', ticketUrl: 'https://www.helloasso.com/associations/le-p-tit-bal-perdu/evenements/forrobodo-ao-vivo-desabafo-no-pe', img: forrobodoDesabafo2026Img, sub: 'Desabafo no Pé' },
-    { id: 305, date: 'Vendredi 8 janvier 2027',    dateSort: '2027-01-08' },
+    { id: 305, date: 'Vendredi 8 janvier 2027',    dateSort: '2027-01-08', ticketUrl: 'https://www.helloasso.com/associations/le-p-tit-bal-perdu/evenements/forrobodo-ao-vivo-jota-cia-do-forro', img: forrobodo20270108Img, sub: 'Jota Cia do Forró' },
     { id: 306, date: 'Vendredi 22 janvier 2027',   dateSort: '2027-01-22' },
     { id: 307, date: 'Vendredi 5 février 2027',    dateSort: '2027-02-05' },
     { id: 308, date: 'Vendredi 19 février 2027',   dateSort: '2027-02-19' },
@@ -666,7 +667,7 @@ function StatsSection() {
 function EventCardGrid({ evt }: { evt: Evt }) {
   const [hov, setHov] = useState(false)
   const color = CAT_COLOR[evt.category] || 'var(--primary)'
-  const isSaison = evt.id >= 305 && evt.id <= 316
+  const isSaison = evt.id >= 306 && evt.id <= 316
 
   return (
     <article
@@ -886,14 +887,14 @@ function EventsSection() {
   const seenForrobodo = { seen: false }
   const gridUpcoming = view === 'grille'
     ? upcoming.filter(e => {
-        if (e.title === 'Forrobodó' && e.id >= 305) {
+        if (e.title === 'Forrobodó' && e.id >= 306) {
           if (seenForrobodo.seen) return false
           seenForrobodo.seen = true
         }
         return true
       })
     : upcoming
-  const extraForrobodo = upcoming.filter(e => e.title === 'Forrobodó' && e.id >= 305).slice(1)
+  const extraForrobodo = upcoming.filter(e => e.title === 'Forrobodó' && e.id >= 306).slice(1)
 
   function downloadICS() {
     const fbEvents = upcoming.filter(e => e.title === 'Forrobodó' || e.title === 'Forrobodó Spécial 20 ans')

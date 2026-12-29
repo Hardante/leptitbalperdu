@@ -28,6 +28,7 @@ import naoPara2026Img from '@/imports/nao-para-2026.jpg'
 import forrobodoTatiVeras2026Img from '@/imports/forrobodo-tati-veras-2026.png'
 import forrobodoDesabafo2026Img from '@/imports/forrobodo-desabafo-no-pe-2026.png'
 import forrobodo20270108Img from '@/imports/forrobodo-2027-01-08.jpg'
+import forrobodo20270122Img from '@/imports/forrobodo-2027-01-22.jpg'
 
 // ─── types & data ──────────────────────────────────────────────────────────────
 
@@ -343,7 +344,7 @@ const EVENTS: Evt[] = [
     { id: 303, date: 'Vendredi 27 novembre 2026',  dateSort: '2026-11-27', ticketUrl: 'https://www.helloasso.com/associations/le-p-tit-bal-perdu/evenements/forrobodo-ao-vivo-tati-veras', img: forrobodoTatiVeras2026Img, sub: 'Tati à Veras en trio avec Gabriel Serrano & Sabatuk' },
     { id: 304, date: 'Vendredi 11 décembre 2026',  dateSort: '2026-12-11', ticketUrl: 'https://www.helloasso.com/associations/le-p-tit-bal-perdu/evenements/forrobodo-ao-vivo-desabafo-no-pe', img: forrobodoDesabafo2026Img, sub: 'Desabafo no Pé' },
     { id: 305, date: 'Vendredi 8 janvier 2027',    dateSort: '2027-01-08', ticketUrl: 'https://www.helloasso.com/associations/le-p-tit-bal-perdu/evenements/forrobodo-ao-vivo-jota-cia-do-forro', img: forrobodo20270108Img, sub: 'Jota Cia do Forró' },
-    { id: 306, date: 'Vendredi 22 janvier 2027',   dateSort: '2027-01-22' },
+    { id: 306, date: 'Vendredi 22 janvier 2027',   dateSort: '2027-01-22', ticketUrl: 'https://www.helloasso.com/associations/le-p-tit-bal-perdu/evenements/forrobodo-ao-vivo-douglas-marcolino', img: forrobodo20270122Img, sub: 'Douglas Marcolino' },
     { id: 307, date: 'Vendredi 5 février 2027',    dateSort: '2027-02-05' },
     { id: 308, date: 'Vendredi 19 février 2027',   dateSort: '2027-02-19' },
     { id: 309, date: 'Vendredi 5 mars 2027',       dateSort: '2027-03-05' },
